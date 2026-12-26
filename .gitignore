@@ -1,0 +1,9 @@
+node_modules/
+state/
+.p1-state/
+artifacts/
+.env
+.env.*
+*.sqlite*
+*.log
+__pycache__/

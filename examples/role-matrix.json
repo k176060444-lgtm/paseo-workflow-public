@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "project": {
+    "repo": ".",
+    "baseRef": "HEAD"
+  },
+  "roles": {
+    "planner": {
+      "harness": "opencode",
+      "model": "opencode/router/group/fixture-planner",
+      "soul": "../config/souls-lite/planner.md"
+    },
+    "worker": {
+      "harness": "opencode",
+      "model": "opencode/router/group/fixture-worker",
+      "soul": "../config/souls-lite/worker.md"
+    },
+    "spec_reviewer": {
+      "harness": "opencode",
+      "model": "opencode/router/group/fixture-spec_reviewer",
+      "soul": "../config/souls-lite/spec_reviewer.md"
+    },
+    "quality_reviewer": {
+      "harness": "codex",
+      "model": "codex/group/fixture-quality_reviewer",
+      "soul": "../config/souls-lite/quality_reviewer.md"
+    },
+    "tester_gate_a": {
+      "harness": "codex",
+      "model": "codex/group/fixture-tester_gate_a",
+      "soul": "../config/souls-lite/tester_gate_a.md"
+    },
+    "worker_remediation": {
+      "harness": "opencode",
+      "model": "opencode/router/group/fixture-worker_remediation",
+      "soul": "../config/souls-lite/worker_remediation.md"
+    },
+    "tester_gate_b": {
+      "harness": "codex",
+      "model": "codex/group/fixture-tester_gate_b",
+      "soul": "../config/souls-lite/tester_gate_b.md"
+    },
+    "arbitrator": {
+      "harness": "codex",
+      "model": "codex/group/fixture-arbitrator",
+      "soul": "../config/souls-lite/arbitrator.md"
+    },
+    "pro_audit": {
+      "harness": "opencode",
+      "model": "opencode/router/group/fixture-pro_audit",
+      "soul": "../config/souls/pro_audit.md"
+    }
+  },
+  "tests": {
+    "commands": [
+      [
+        "node",
+        "--test"
+      ]
+    ],
+    "gateB": {
+      "smoke": [
+        [
+          "git",
+          "diff",
+          "--check"
+        ]
+      ],
+      "canary": [
+        [
+          "node",
+          "--version"
+        ]
+      ],
+      "regression": [
+        [
+          "node",
+          "--test"
+        ]
+      ]
+    }
+  },
+  "p0": {
+    "transport": "paseo",
+    "nodes": []
+  }
+}

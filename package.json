@@ -1,0 +1,18 @@
+{
+  "name": "paseo-workflow-controller",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A commit-bound multi-agent coding workflow with independent review and offline simulations.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node src/cli.mjs demo",
+    "check": "node scripts/check.mjs",
+    "cli": "node src/cli.mjs",
+    "inspect": "node src/cli.mjs inspect"
+  }
+}
